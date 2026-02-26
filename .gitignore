@@ -1,0 +1,25 @@
+## .NET Core
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.userprefs
+.vs/
+.vscode/
+
+## NuGet
+packages/
+*.nupkg
+/Database/
+*.mdf
+*.ldf
+
+## Build Results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/

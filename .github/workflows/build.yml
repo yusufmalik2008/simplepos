@@ -1,0 +1,49 @@
+name: Build VB.NET WPF POS App
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master]
+
+    
+jobs:
+  build:
+    # Windows runner is required for WPF
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x   # or 6.0.x, adjust to your target
+
+    # Optional: Start a SQL Server container for integration tests
+    # - name: Start SQL Server container
+    #   run: |
+    #     docker run -d -e "ACCEPT_EULA=Y" -e "SA_PASSWORD=YourStrong!Passw0rd" `
+    #       -p 1433:1433 --name sqlserver `
+    #       mcr.microsoft.com/mssql/server:2022-latest
+    #   shell: pwsh
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    - name: Build
+      run: dotnet build --configuration Release --no-restore
+
+    # If you have test projects, uncomment the next step
+    # - name: Run tests
+    #   run: dotnet test --configuration Release --no-build --verbosity normal
+
+    - name: Publish
+      run: dotnet publish --configuration Release --output ./publish --no-build
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: POS-App
+        path: ./publish
